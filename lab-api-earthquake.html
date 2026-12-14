@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Earthquake Markers</title>
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        #map {
+            height: 100%;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="map"></div>
+
+    <script>
+        let map;
+
+        function initMap() {
+            map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 2,
+                center: new google.maps.LatLng(2.8, -187.3),
+                mapTypeId: "terrain",
+            });
+
+            // Load the earthquake data
+            const script = document.createElement("script");
+
+            script.src = "https://developers.google.com/maps/documentation/javascript/examples/json/earthquake_GeoJSONP.js";
+
+            document.getElementsByTagName("head")[0].appendChild(script);
+        }
+
+        // Add a marker for each earthquake
+        const eqfeed_callback = function (results) {
+            for (let i = 0; i < results.features.length; i++) {
+                const coords = results.features[i].geometry.coordinates;
+                const latLng = new google.maps.LatLng(coords[1], coords[0]);
+
+                new google.maps.Marker({
+                    position: latLng,
+                    map: map,
+                });
+            }
+        };
+
+        window.initMap = initMap;
+        window.eqfeed_callback = eqfeed_callback;
+    </script>
+
+    <!-- Google Maps API -->
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCTt4JQO49ablGue-NF3CS1qG7k75iLZjk&callback=initMap&v=weekly"
+        defer>
+    </script> 
+
+</body>
+</html>
